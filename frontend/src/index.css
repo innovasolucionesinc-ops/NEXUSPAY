@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* DARK THEME (DEFAULT) - Deep Blue Deep Black */
+  --nx-bg: #05070a;
+  --nx-sidebar-bg: #0a0d1a;
+  --nx-card-bg: #0f1223;
+  --nx-text-primary: #f8fafc;
+  --nx-text-secondary: #94a3b8;
+  --nx-accent: #8b5cf6;
+  --nx-glass: rgba(139, 92, 246, 0.05);
+  --nx-border: rgba(139, 92, 246, 0.12);
+  --nx-bg-soft: #080a13;
+  
+  /* Shared definitions */
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+body.light-mode {
+  /* LIGHT THEME - Calm & Soft */
+  --nx-bg: #f1f5f9;
+  --nx-sidebar-bg: #ffffff;
+  --nx-card-bg: #ffffff;
+  --nx-text-primary: #0f172a;
+  --nx-text-secondary: #64748b;
+  --nx-accent: #6366f1;
+  --nx-glass: rgba(99, 102, 241, 0.04);
+  --nx-border: #e2e8f0;
+  --nx-bg-soft: #f8fafc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--nx-bg) !important;
+  color: var(--nx-text-primary);
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* NEXUS 2.0 PREMIUM CLASSES */
+.nx-page {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.v0-card, .nx-stat-card, .nx-chart.nx-card, .v0-card, .nx-dashboard-table-container {
+  background-color: var(--nx-card-bg) !important;
+  border: 1px solid var(--nx-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.nx-table-container, .v0-table-container {
+  background-color: var(--nx-card-bg) !important;
+}
+
+.nx-dashboard-table th, .v0-table th {
+  background-color: var(--nx-glass) !important;
+  color: var(--nx-text-primary);
+  border-bottom: 1px solid var(--nx-border);
+}
+
+.nx-dashboard-table td, .v0-table td {
+  border-bottom: 1px solid var(--nx-border);
+  color: var(--nx-text-primary);
+}
+
+.nx-stat-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Header UI */
+h1 {
+  color: var(--nx-text);
+  font-weight: 800;
+}
+
+/* Global Tables Nexus 2.0 */
+.v0-table, .nx-dashboard-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.v0-table th, .nx-dashboard-table th {
+  padding: 12px 16px;
+  text-align: left;
+  color: var(--nx-text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.v0-table tr td, .nx-dashboard-table tr td {
+  padding: 16px;
+  background: var(--nx-card);
+  border-top: 1px solid var(--nx-card-border);
+  border-bottom: 1px solid var(--nx-card-border);
+}
+
+.v0-table tr td:first-child, .nx-dashboard-table tr td:first-child {
+  border-left: 1px solid var(--nx-card-border);
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.v0-table tr td:last-child, .nx-dashboard-table tr td:last-child {
+  border-right: 1px solid var(--nx-card-border);
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.v0-table tr:hover td, .nx-dashboard-table tr:hover td {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* Modals Nexus 2.0 */
+.v0-modal-overlay, .nx-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.v0-modal, .nx-modal {
+  background: var(--nx-bg);
+  border: 1px solid var(--nx-card-border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+  position: relative;
+}
+
+/* Buttons */
+.v0-btn-primary, .nx-btn-primary {
+  background: var(--nx-primary);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.v0-btn-primary:hover {
+  background: var(--nx-primary-hover);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.v0-btn-outline {
+  background: transparent;
+  border: 1px solid var(--nx-card-border);
+  color: var(--nx-text);
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Search UI */
+.v0-input-search, .nx-search-input {
+  width: 100%;
+  background: var(--nx-card);
+  border: 1px solid var(--nx-card-border);
+  border-radius: 12px;
+  padding: 12px 16px 12px 42px;
+  color: var(--nx-text);
+  font-family: inherit;
+}
+
+.v0-input-search:focus {
+  outline: none;
+  border-color: var(--nx-primary);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--nx-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--nx-card-border);
+  border-radius: 10px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Legacy Checkout Support */
+.checkout-card {
+  background: var(--nx-card);
+  border: 1px solid var(--nx-card-border);
+  color: var(--nx-text);
+}
+

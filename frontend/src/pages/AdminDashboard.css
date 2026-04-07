@@ -1,0 +1,179 @@
+.nx-dashboard-header {
+  margin-bottom: 32px;
+}
+
+.nx-dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.nx-stat-card {
+  background: linear-gradient(135deg, #121629 0%, #0a0d1a 100%);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.nx-stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.nx-stat-icon.green-icon { background: #22c55e; color: #fff; }
+.nx-stat-icon.purple-icon { background: #a855f7; color: #fff; }
+
+.nx-stat-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.nx-stat-label {
+  font-size: 0.95rem;
+  color: #7c8db5;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ANALYTICAL CHART CONTAINER */
+.nx-chart-main-container {
+  background: var(--nx-card-bg);
+  border: 1px solid var(--nx-border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  margin-bottom: 32px;
+}
+
+.nx-chart-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.nx-chart-header-custom h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--nx-text-primary);
+}
+
+.nx-chart-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nx-chart-legend .l-mpesa { color: #22d3ee; }
+.nx-chart-legend .l-emola { color: #8b5cf6; }
+
+/* MODERN TOOLTIP */
+.nx-custom-tooltip {
+  background: rgba(15, 18, 35, 0.95);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  padding: 12px 16px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.nx-custom-tooltip .label { color: #7c8db5; font-size: 0.75rem; margin-bottom: 8px; }
+.nx-custom-tooltip p { margin: 4px 0; font-weight: 700; font-size: 0.9rem; }
+.nx-custom-tooltip .v-mpesa { color: #22d3ee; }
+.nx-custom-tooltip .v-emola { color: #8b5cf6; }
+
+/* METHOD TOTALS BELOW CHART */
+.nx-method-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 32px;
+  margin-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.nx-method-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.nx-method-card.border-l { border-left: 1px solid rgba(255,255,255,0.05); }
+.nx-method-card .label { font-size: 0.9rem; color: #7c8db5; font-weight: 600; }
+.nx-method-card .value { font-size: 1.65rem; font-weight: 900; color: #ffffff; }
+
+/* TABLE RE-ADDED */
+.nx-dashboard-table-container {
+  background: #111427;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.nx-dashboard-table { width: 100%; border-collapse: collapse; }
+.nx-dashboard-table th {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 20px 30px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nx-dashboard-table td { padding: 24px 30px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.nx-table-product { color: #fff; font-size: 1.05rem; font-weight: 700; }
+.nx-table-price-sub { color: #7c8db5; font-size: 0.85rem; }
+.nx-table-name-cell { color: #fff; font-size: 0.95rem; font-weight: 800; text-transform: uppercase; }
+
+/* Light Mode Adaptations */
+body.light-mode .nx-custom-tooltip { background: #fff; border-color: #e2e8f0; }
+body.light-mode .nx-method-card .value,
+body.light-mode .nx-chart-header-custom h3,
+body.light-mode .nx-stat-value,
+body.light-mode .nx-table-product,
+body.light-mode .nx-table-name-cell { color: #0f172a; }
+
+body.light-mode .nx-stat-card,
+body.light-mode .nx-dashboard-table-container { background: #fff; border-color: #e2e8f0; }
+body.light-mode .nx-method-totals,
+body.light-mode .nx-method-card.border-l { border-color: #e2e8f0; }
+
+/* Light Mode Overrides (Explicit) */
+body.light-mode {
+  background-color: #f8fafc;
+}
+
+body.light-mode .nx-stat-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+body.light-mode .nx-stat-value {
+  color: #1e293b;
+}
+
+body.light-mode .nx-dashboard-table-container {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+body.light-mode .nx-dashboard-table th {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+body.light-mode .nx-table-product,
+body.light-mode .nx-table-date-cell,
+body.light-mode .nx-table-name-cell {
+  color: #1e293b;
+}
